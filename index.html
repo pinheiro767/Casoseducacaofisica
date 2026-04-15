@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Casos Clínicos - Anatomia Humana</title>
+
+<style>
+
+body{
+font-family: Arial, sans-serif;
+background:#f4f6f9;
+margin:0;
+padding:20px;
+}
+
+header{
+text-align:center;
+margin-bottom:20px;
+}
+
+h1{
+color:#1a2a44;
+}
+
+.container{
+max-width:900px;
+margin:auto;
+background:white;
+padding:25px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+.tabs{
+display:flex;
+gap:10px;
+margin-bottom:20px;
+flex-wrap:wrap;
+}
+
+.tab{
+padding:10px 15px;
+background:#e2e6ef;
+border-radius:6px;
+cursor:pointer;
+}
+
+.tab:hover{
+background:#cfd6e6;
+}
+
+.case{
+display:none;
+}
+
+.case.active{
+display:block;
+}
+
+button{
+margin-top:15px;
+padding:10px 15px;
+border:none;
+background:#2b6cb0;
+color:white;
+border-radius:6px;
+cursor:pointer;
+}
+
+button:hover{
+background:#1e4f84;
+}
+
+.answer{
+margin-top:15px;
+padding:15px;
+background:#eef3ff;
+border-left:4px solid #2b6cb0;
+display:none;
+}
+
+</style>
+
+<script>
+
+function openCase(id){
+let cases=document.querySelectorAll(".case");
+cases.forEach(c=>c.classList.remove("active"));
+
+document.getElementById(id).classList.add("active");
+}
+
+function showAnswer(id){
+let ans=document.getElementById(id);
+ans.style.display="block";
+}
+
+</script>
+
+</head>
+
+<body>
+
+<header>
+<h1>Casos Clínicos – Anatomia Humana</h1>
+<p>Seminário para Educação Física</p>
+</header>
+
+<div class="container">
+
+<div class="tabs">
+<div class="tab" onclick="openCase('caso1')">Caso 1</div>
+<div class="tab" onclick="openCase('caso2')">Caso 2</div>
+<div class="tab" onclick="openCase('caso3')">Caso 3</div>
+<div class="tab" onclick="openCase('caso4')">Caso 4</div>
+</div>
+
+<!-- CASO 1 -->
+
+<div class="case active" id="caso1">
+
+<h2>Caso 1 – Dor lombar e flacidez abdominal</h2>
+
+<p>
+Uma mulher de 35 anos relata dor lombar frequente ao ficar muito tempo em pé.
+Na avaliação física observa-se fraqueza e flacidez da musculatura abdominal.
+O profissional de Educação Física recomenda fortalecimento da musculatura abdominal.
+</p>
+
+<h3>Perguntas</h3>
+
+<ol>
+<li>Qual músculo abdominal está relacionado com a flexão do tronco?</li>
+<li>Onde ele se fixa (origem e inserção)?</li>
+<li>Qual sua função?</li>
+<li>Por que fortalecer esse músculo pode diminuir a dor lombar?</li>
+</ol>
+
+<button onclick="showAnswer('res1')">Mostrar resposta</button>
+
+<div class="answer" id="res1">
+
+<b>Músculo:</b> Reto do abdome<br><br>
+
+<b>Origem:</b> Crista púbica e sínfise púbica.<br><br>
+
+<b>Inserção:</b> Cartilagens costais das costelas 5, 6 e 7 e processo xifoide do esterno.<br><br>
+
+<b>Função:</b>
+<ul>
+<li>Flexão do tronco</li>
+<li>Compressão abdominal</li>
+<li>Estabilização da coluna</li>
+</ul>
+
+<b>Explicação clínica:</b><br>
+Quando a musculatura abdominal está fraca, a coluna lombar recebe maior sobrecarga.
+Fortalecer o reto do abdome melhora a estabilidade do core e reduz a dor lombar.
+
+</div>
+</div>
+
+<!-- CASO 2 -->
+
+<div class="case" id="caso2">
+
+<h2>Caso 2 – Dor ao respirar</h2>
+
+<p>
+Um jogador de futebol sofreu um choque durante a partida e passou a sentir dor
+ao respirar profundamente. A dor está localizada entre as costelas.
+</p>
+
+<h3>Perguntas</h3>
+
+<ol>
+<li>Quais músculos ficam entre as costelas?</li>
+<li>Qual função eles exercem na respiração?</li>
+<li>Por que a dor interfere na respiração?</li>
+</ol>
+
+<button onclick="showAnswer('res2')">Mostrar resposta</button>
+
+<div class="answer" id="res2">
+
+<b>Músculos envolvidos:</b>
+
+<ul>
+<li>Intercostais externos</li>
+<li>Intercostais internos</li>
+</ul>
+
+<b>Função:</b>
+
+Participam da mecânica respiratória, elevando e abaixando as costelas.
+
+<b>Explicação clínica:</b>
+
+A dor limita o movimento das costelas e impede a expansão normal da caixa torácica.
+
+</div>
+</div>
+
+<!-- CASO 3 -->
+
+<div class="case" id="caso3">
+
+<h2>Caso 3 – Fraqueza no movimento de puxada</h2>
+
+<p>
+Um nadador relata dor e fraqueza ao realizar o movimento de puxar o braço
+para baixo durante o nado.
+</p>
+
+<h3>Perguntas</h3>
+
+<ol>
+<li>Qual músculo do dorso participa desse movimento?</li>
+<li>Onde ele se fixa?</li>
+<li>Qual sua função no ombro?</li>
+</ol>
+
+<button onclick="showAnswer('res3')">Mostrar resposta</button>
+
+<div class="answer" id="res3">
+
+<b>Músculo:</b> Latíssimo do dorso<br><br>
+
+<b>Origem:</b>
+
+<ul>
+<li>Vértebras torácicas inferiores</li>
+<li>Fáscia toracolombar</li>
+<li>Crista ilíaca</li>
+<li>Costelas inferiores</li>
+</ul>
+
+<b>Inserção:</b> Sulco intertubercular do úmero.<br><br>
+
+<b>Função:</b>
+
+<ul>
+<li>Extensão do braço</li>
+<li>Adução do braço</li>
+<li>Rotação medial</li>
+</ul>
+
+</div>
+</div>
+
+<!-- CASO 4 -->
+
+<div class="case" id="caso4">
+
+<h2>Caso 4 – Dor lombar ao levantar peso</h2>
+
+<p>
+Um aluno da academia relata dor lombar ao realizar levantamento de peso.
+Observa-se dificuldade em estender a coluna vertebral.
+</p>
+
+<h3>Perguntas</h3>
+
+<ol>
+<li>Qual grupo muscular realiza a extensão da coluna?</li>
+<li>Onde esses músculos se localizam?</li>
+<li>Qual sua função na postura?</li>
+</ol>
+
+<button onclick="showAnswer('res4')">Mostrar resposta</button>
+
+<div class="answer" id="res4">
+
+<b>Músculos:</b>
+
+Grupo eretor da espinha:
+
+<ul>
+<li>Iliocostal</li>
+<li>Longuíssimo</li>
+<li>Espinal</li>
+</ul>
+
+<b>Função:</b>
+
+<ul>
+<li>Extensão da coluna vertebral</li>
+<li>Manutenção da postura</li>
+<li>Estabilização da coluna</li>
+</ul>
+
+<b>Explicação clínica:</b>
+
+Fraqueza ou sobrecarga desses músculos pode causar dor lombar e dificuldade de manter a postura.
+
+</div>
+</div>
+
+</div>
+
+</body>
+</html>
