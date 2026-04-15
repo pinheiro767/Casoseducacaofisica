@@ -3,24 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Casos Clínicos - Anatomia Humana</title>
+<title>Casos Clínicos - Anatomia</title>
 
 <style>
 
 body{
-font-family: Arial, sans-serif;
+font-family:Arial;
 background:#f4f6f9;
 margin:0;
 padding:20px;
-}
-
-header{
-text-align:center;
-margin-bottom:20px;
-}
-
-h1{
-color:#1a2a44;
 }
 
 .container{
@@ -40,14 +31,10 @@ flex-wrap:wrap;
 }
 
 .tab{
+background:#dfe5f2;
 padding:10px 15px;
-background:#e2e6ef;
 border-radius:6px;
 cursor:pointer;
-}
-
-.tab:hover{
-background:#cfd6e6;
 }
 
 .case{
@@ -59,41 +46,61 @@ display:block;
 }
 
 button{
-margin-top:15px;
 padding:10px 15px;
-border:none;
 background:#2b6cb0;
 color:white;
+border:none;
 border-radius:6px;
 cursor:pointer;
-}
-
-button:hover{
-background:#1e4f84;
+margin-top:15px;
 }
 
 .answer{
+display:none;
 margin-top:15px;
 padding:15px;
 background:#eef3ff;
 border-left:4px solid #2b6cb0;
-display:none;
+}
+
+.lock{
+color:#cc0000;
+font-weight:bold;
+margin-top:10px;
 }
 
 </style>
 
 <script>
 
+const senhaProfessor = "prof2026";
+
 function openCase(id){
+
 let cases=document.querySelectorAll(".case");
-cases.forEach(c=>c.classList.remove("active"));
+
+cases.forEach(c=>{
+c.classList.remove("active");
+});
 
 document.getElementById(id).classList.add("active");
+
 }
 
-function showAnswer(id){
-let ans=document.getElementById(id);
-ans.style.display="block";
+function desbloquear(id){
+
+let senha=prompt("Área do professor 🔒 Digite a senha:");
+
+if(senha===senhaProfessor){
+
+document.getElementById(id).style.display="block";
+
+}else{
+
+alert("Senha incorreta");
+
+}
+
 }
 
 </script>
@@ -102,199 +109,179 @@ ans.style.display="block";
 
 <body>
 
-<header>
-<h1>Casos Clínicos – Anatomia Humana</h1>
-<p>Seminário para Educação Física</p>
-</header>
-
 <div class="container">
 
+<h1>Casos Clínicos – Anatomia Humana</h1>
+<p>Seminário para Educação Física</p>
+
 <div class="tabs">
-<div class="tab" onclick="openCase('caso1')">Caso 1</div>
-<div class="tab" onclick="openCase('caso2')">Caso 2</div>
-<div class="tab" onclick="openCase('caso3')">Caso 3</div>
-<div class="tab" onclick="openCase('caso4')">Caso 4</div>
+
+<div class="tab" onclick="openCase('c1')">Caso 1</div>
+<div class="tab" onclick="openCase('c2')">Caso 2</div>
+<div class="tab" onclick="openCase('c3')">Caso 3</div>
+<div class="tab" onclick="openCase('c4')">Caso 4</div>
+
 </div>
 
 <!-- CASO 1 -->
 
-<div class="case active" id="caso1">
+<div class="case active" id="c1">
 
-<h2>Caso 1 – Dor lombar e flacidez abdominal</h2>
+<h2>Dor lombar e flacidez abdominal</h2>
 
 <p>
-Uma mulher de 35 anos relata dor lombar frequente ao ficar muito tempo em pé.
-Na avaliação física observa-se fraqueza e flacidez da musculatura abdominal.
-O profissional de Educação Física recomenda fortalecimento da musculatura abdominal.
+
+Uma mulher de 35 anos apresenta dor lombar frequente ao permanecer muito tempo em pé.
+Durante a avaliação observa-se fraqueza e flacidez da musculatura abdominal.
+O profissional de Educação Física recomenda fortalecimento abdominal.
+
 </p>
 
 <h3>Perguntas</h3>
 
 <ol>
+
 <li>Qual músculo abdominal está relacionado com a flexão do tronco?</li>
-<li>Onde ele se fixa (origem e inserção)?</li>
+<li>Onde ele se fixa?</li>
 <li>Qual sua função?</li>
-<li>Por que fortalecer esse músculo pode diminuir a dor lombar?</li>
+<li>Por que fortalecê-lo ajuda na dor lombar?</li>
+
 </ol>
 
-<button onclick="showAnswer('res1')">Mostrar resposta</button>
+<p class="lock">🔒 Resposta bloqueada (apenas professor)</p>
 
-<div class="answer" id="res1">
+<button onclick="desbloquear('r1')">Desbloquear resposta</button>
+
+<div class="answer" id="r1">
 
 <b>Músculo:</b> Reto do abdome<br><br>
 
-<b>Origem:</b> Crista púbica e sínfise púbica.<br><br>
+<b>Origem:</b> Crista púbica e sínfise púbica<br><br>
 
-<b>Inserção:</b> Cartilagens costais das costelas 5, 6 e 7 e processo xifoide do esterno.<br><br>
+<b>Inserção:</b> Cartilagens costais das costelas 5, 6 e 7 e processo xifoide<br><br>
 
 <b>Função:</b>
+
 <ul>
 <li>Flexão do tronco</li>
 <li>Compressão abdominal</li>
 <li>Estabilização da coluna</li>
 </ul>
 
-<b>Explicação clínica:</b><br>
-Quando a musculatura abdominal está fraca, a coluna lombar recebe maior sobrecarga.
-Fortalecer o reto do abdome melhora a estabilidade do core e reduz a dor lombar.
+<b>Explicação clínica:</b>
+
+A fraqueza abdominal diminui a estabilidade do tronco, aumentando a sobrecarga na coluna lombar.
 
 </div>
+
 </div>
 
 <!-- CASO 2 -->
 
-<div class="case" id="caso2">
+<div class="case" id="c2">
 
-<h2>Caso 2 – Dor ao respirar</h2>
+<h2>Dor ao respirar após trauma</h2>
 
 <p>
-Um jogador de futebol sofreu um choque durante a partida e passou a sentir dor
-ao respirar profundamente. A dor está localizada entre as costelas.
+
+Um jogador sofreu um choque durante o jogo e apresenta dor ao respirar profundamente.
+
 </p>
 
 <h3>Perguntas</h3>
 
 <ol>
-<li>Quais músculos ficam entre as costelas?</li>
-<li>Qual função eles exercem na respiração?</li>
+
+<li>Quais músculos estão entre as costelas?</li>
+<li>Qual função eles exercem?</li>
 <li>Por que a dor interfere na respiração?</li>
+
 </ol>
 
-<button onclick="showAnswer('res2')">Mostrar resposta</button>
+<p class="lock">🔒 Resposta bloqueada (apenas professor)</p>
 
-<div class="answer" id="res2">
+<button onclick="desbloquear('r2')">Desbloquear resposta</button>
 
-<b>Músculos envolvidos:</b>
+<div class="answer" id="r2">
 
-<ul>
-<li>Intercostais externos</li>
-<li>Intercostais internos</li>
-</ul>
+<b>Músculos:</b> Intercostais internos e externos.<br><br>
 
-<b>Função:</b>
-
-Participam da mecânica respiratória, elevando e abaixando as costelas.
-
-<b>Explicação clínica:</b>
-
-A dor limita o movimento das costelas e impede a expansão normal da caixa torácica.
+<b>Função:</b> Movimentam as costelas durante a respiração.
 
 </div>
+
 </div>
 
 <!-- CASO 3 -->
 
-<div class="case" id="caso3">
+<div class="case" id="c3">
 
-<h2>Caso 3 – Fraqueza no movimento de puxada</h2>
+<h2>Dificuldade no movimento de puxada</h2>
 
 <p>
-Um nadador relata dor e fraqueza ao realizar o movimento de puxar o braço
-para baixo durante o nado.
+
+Um nadador relata dor ao puxar o braço para trás durante o nado.
+
 </p>
 
 <h3>Perguntas</h3>
 
 <ol>
+
 <li>Qual músculo do dorso participa desse movimento?</li>
 <li>Onde ele se fixa?</li>
-<li>Qual sua função no ombro?</li>
+<li>Qual função ele exerce?</li>
+
 </ol>
 
-<button onclick="showAnswer('res3')">Mostrar resposta</button>
+<p class="lock">🔒 Resposta bloqueada (apenas professor)</p>
 
-<div class="answer" id="res3">
+<button onclick="desbloquear('r3')">Desbloquear resposta</button>
 
-<b>Músculo:</b> Latíssimo do dorso<br><br>
+<div class="answer" id="r3">
 
-<b>Origem:</b>
+<b>Músculo:</b> Latíssimo do dorso.<br><br>
 
-<ul>
-<li>Vértebras torácicas inferiores</li>
-<li>Fáscia toracolombar</li>
-<li>Crista ilíaca</li>
-<li>Costelas inferiores</li>
-</ul>
-
-<b>Inserção:</b> Sulco intertubercular do úmero.<br><br>
-
-<b>Função:</b>
-
-<ul>
-<li>Extensão do braço</li>
-<li>Adução do braço</li>
-<li>Rotação medial</li>
-</ul>
+<b>Função:</b> Extensão, adução e rotação medial do braço.
 
 </div>
+
 </div>
 
 <!-- CASO 4 -->
 
-<div class="case" id="caso4">
+<div class="case" id="c4">
 
-<h2>Caso 4 – Dor lombar ao levantar peso</h2>
+<h2>Dor lombar ao levantar peso</h2>
 
 <p>
-Um aluno da academia relata dor lombar ao realizar levantamento de peso.
-Observa-se dificuldade em estender a coluna vertebral.
+
+Um aluno apresenta dor lombar ao realizar levantamento de peso.
+
 </p>
 
 <h3>Perguntas</h3>
 
 <ol>
-<li>Qual grupo muscular realiza a extensão da coluna?</li>
+
+<li>Qual grupo muscular estende a coluna?</li>
 <li>Onde esses músculos se localizam?</li>
 <li>Qual sua função na postura?</li>
+
 </ol>
 
-<button onclick="showAnswer('res4')">Mostrar resposta</button>
+<p class="lock">🔒 Resposta bloqueada (apenas professor)</p>
 
-<div class="answer" id="res4">
+<button onclick="desbloquear('r4')">Desbloquear resposta</button>
 
-<b>Músculos:</b>
+<div class="answer" id="r4">
 
-Grupo eretor da espinha:
+<b>Músculos:</b> Grupo eretor da espinha.<br><br>
 
-<ul>
-<li>Iliocostal</li>
-<li>Longuíssimo</li>
-<li>Espinal</li>
-</ul>
-
-<b>Função:</b>
-
-<ul>
-<li>Extensão da coluna vertebral</li>
-<li>Manutenção da postura</li>
-<li>Estabilização da coluna</li>
-</ul>
-
-<b>Explicação clínica:</b>
-
-Fraqueza ou sobrecarga desses músculos pode causar dor lombar e dificuldade de manter a postura.
+<b>Função:</b> Extensão da coluna e manutenção da postura.
 
 </div>
+
 </div>
 
 </div>
